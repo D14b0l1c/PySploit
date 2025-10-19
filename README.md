@@ -1,4 +1,4 @@
-# PySploit - Advanced Vulnerability Analysis Library
+# Vulnerability Analyzer - Advanced Vulnerability Analysis Library
 
 **Comprehensive Security Intelligence Platform**
 
@@ -21,13 +21,13 @@ Python 3.8+ is supported. Works on Windows, Linux, and macOS.
 ### All Platforms
 Simply run the following to install the latest version:
 ```bash
-pip install pysploit
+pip install vulnerability-analyzer
 ```
 
 Or install from the git repository:
 ```bash
-git clone https://github.com/D14b0l1c/PySploit.git
-cd PySploit
+git clone https://github.com/D14b0l1c/vulnerability-analyzer.git
+cd vulnerability-analyzer
 pip install -e .
 ```
 

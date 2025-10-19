@@ -1,13 +1,13 @@
-# Contributing to PySploit
+# Contributing to Vulnerability Analyzer
 
-Thank you for your interest in contributing to PySploit! This document provides guidelines for contributing to the project.
+Thank you for your interest in contributing to Vulnerability Analyzer! This document provides guidelines for contributing to the project.
 
 ## Development Setup
 
 1. Clone the repository:
 ```bash
-git clone https://github.com/D14b0l1c/PySploit.git
-cd PySploit
+git clone https://github.com/D14b0l1c/vulnerability-analyzer.git
+cd vulnerability-analyzer
 ```
 
 2. Create a virtual environment:

@@ -3,7 +3,7 @@ requires = ["setuptools>=45", "wheel", "setuptools-scm[toml]>=6.2"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "pysploit"
+name = "vulnerability-analyzer"
 version = "1.0.0"
 description = "Advanced vulnerability analysis library with comprehensive security intelligence"
 readme = "README.md"
@@ -61,11 +61,11 @@ all = [
 ]
 
 [project.urls]
-Homepage = "https://github.com/D14b0l1c/PySploit"
-Documentation = "https://github.com/D14b0l1c/PySploit#readme"
-Repository = "https://github.com/D14b0l1c/PySploit.git"
-"Bug Tracker" = "https://github.com/D14b0l1c/PySploit/issues"
-Changelog = "https://github.com/D14b0l1c/PySploit/blob/main/CHANGELOG.md"
+Homepage = "https://github.com/D14b0l1c/vulnerability-analyzer"
+Documentation = "https://github.com/D14b0l1c/vulnerability-analyzer#readme"
+Repository = "https://github.com/D14b0l1c/vulnerability-analyzer.git"
+"Bug Tracker" = "https://github.com/D14b0l1c/vulnerability-analyzer/issues"
+Changelog = "https://github.com/D14b0l1c/vulnerability-analyzer/blob/main/CHANGELOG.md"
 
 [project.scripts]
 pysploit = "pysploit.cli:main"
