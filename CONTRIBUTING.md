@@ -1,6 +1,11 @@
-# Contributing to Vulnerability Analyzer
+# Contributing to PySploit (vulnerability-analyzer)
 
-Thank you for your interest in contributing to Vulnerability Analyzer! This document provides guidelines for contributing to the project.
+Thank you for your interest in contributing to PySploit! This document provides guidelines for contributing to the project.
+
+**Project Names:**
+- **PyPI Package:** `vulnerability-analyzer`
+- **Python Module:** `pysploit`
+- **GitHub Repository:** `vulnerability-analyzer`
 
 ## Development Setup
 

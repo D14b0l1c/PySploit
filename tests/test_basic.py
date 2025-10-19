@@ -1,5 +1,5 @@
 """
-Basic tests for PySploit library functionality
+Basic tests for Vulnerability Analyzer library functionality
 """
 import pytest
 import sys
@@ -8,23 +8,23 @@ import os
 # Add src to path for testing
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), '..', 'src'))
 
-import pysploit
+import vulnerability_analyzer
 
 
-def test_pysploit_import():
-    """Test that PySploit can be imported successfully"""
-    assert pysploit is not None
+def test_vulnerability_analyzer_import():
+    """Test that Vulnerability Analyzer can be imported successfully"""
+    assert vulnerability_analyzer is not None
 
 
 def test_analyzer_initialization():
-    """Test that PySploitAnalyzer can be initialized"""
-    analyzer = pysploit.PySploitAnalyzer()
+    """Test that VulnerabilityAnalyzer can be initialized"""
+    analyzer = vulnerability_analyzer.VulnerabilityAnalyzer()
     assert analyzer is not None
 
 
 def test_database_info():
     """Test that database info can be retrieved"""
-    analyzer = pysploit.PySploitAnalyzer()
+    analyzer = vulnerability_analyzer.VulnerabilityAnalyzer()
     info = analyzer.get_database_info()
     
     assert 'statistics' in info
@@ -34,7 +34,7 @@ def test_database_info():
 
 def test_vulnerability_count():
     """Test that the expected number of vulnerabilities are loaded"""
-    analyzer = pysploit.PySploitAnalyzer()
+    analyzer = vulnerability_analyzer.VulnerabilityAnalyzer()
     info = analyzer.get_database_info()
     
     # Should have loaded 55,712 vulnerabilities
@@ -44,7 +44,7 @@ def test_vulnerability_count():
 def test_analyze_host_function():
     """Test basic host analysis functionality"""
     # Test with simple service
-    results = pysploit.analyze_host('192.168.1.1', [
+    results = vulnerability_analyzer.analyze_host('192.168.1.1', [
         {'port': 80, 'service': 'http', 'version': '1.0', 'banner': 'test'}
     ])
     

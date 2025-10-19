@@ -4,6 +4,7 @@
 
 ### Added
 - Initial release of PySploit vulnerability analysis library
+- Published on PyPI as `vulnerability-analyzer` (Python module: `pysploit`)
 - Comprehensive vulnerability database with 55,712 entries
 - Multi-source intelligence integration (CVE, ExploitDB, NVD, RouterSploit)
 - Advanced vulnerability assessment engine
@@ -12,7 +13,13 @@
 - Host vulnerability scanning
 - Batch processing for large datasets
 - Intelligent deduplication algorithms
-- Professional reporting functionality
+- Comprehensive reporting functionality
+
+### Package Information
+- **PyPI Package Name:** `vulnerability-analyzer`
+- **Python Import Name:** `pysploit`
+- **Installation:** `pip install vulnerability-analyzer`
+- **Usage:** `import pysploit`
 
 ### Features
 - **Database Sources:**

@@ -4,8 +4,8 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "vulnerability-analyzer"
-version = "1.0.0"
-description = "Advanced vulnerability analysis library with comprehensive security intelligence"
+version = "1.1.0"
+description = "Advanced vulnerability analysis library with comprehensive security intelligence (Python module: vulnerability_analyzer)"
 readme = "README.md"
 requires-python = ">=3.8"
 license = {text = "MIT"}
@@ -68,7 +68,7 @@ Repository = "https://github.com/D14b0l1c/vulnerability-analyzer.git"
 Changelog = "https://github.com/D14b0l1c/vulnerability-analyzer/blob/main/CHANGELOG.md"
 
 [project.scripts]
-pysploit = "pysploit.cli:main"
+vulnerability-analyzer = "vulnerability_analyzer.cli:main"
 
 [tool.setuptools]
 package-dir = {"" = "src"}

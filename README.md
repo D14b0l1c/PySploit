@@ -2,7 +2,7 @@
 
 **Comprehensive Security Intelligence Platform**
 
-PySploit is an advanced vulnerability analysis library featuring comprehensive security intelligence from multiple authoritative sources. The library provides extensive vulnerability assessment capabilities with an integrated database containing over 55,000 vulnerabilities.
+Vulnerability Analyzer is an advanced vulnerability analysis library featuring comprehensive security intelligence from multiple authoritative sources. The library provides extensive vulnerability assessment capabilities with an integrated database containing over 55,000 vulnerabilities.
 
 **Core Capabilities:**
 - **Comprehensive Vulnerability Database** with 55,712 unique vulnerabilities
@@ -11,24 +11,35 @@ PySploit is an advanced vulnerability analysis library featuring comprehensive s
 - **High-Performance Architecture** with optimized in-memory database
 - **Extensive Threat Analysis** and comprehensive security intelligence
 
-PySploit delivers comprehensive vulnerability assessment capabilities through integration with authoritative security databases including CVE, ExploitDB, NVD, and RouterSploit. The library features high-performance architecture designed for advanced security analysis and vulnerability management.
+Vulnerability Analyzer delivers comprehensive vulnerability assessment capabilities through integration with authoritative security databases including CVE, ExploitDB, NVD, and RouterSploit. The library features high-performance architecture designed for advanced security analysis and vulnerability management.
 
 ## Installation
 
 ### Version Support
 Python 3.8+ is supported. Works on Windows, Linux, and macOS.
 
-### All Platforms
-Simply run the following to install the latest version:
+### Install from PyPI
 ```bash
 pip install vulnerability-analyzer
 ```
 
-Or install from the git repository:
+### Install from Source
 ```bash
 git clone https://github.com/D14b0l1c/vulnerability-analyzer.git
 cd vulnerability-analyzer
 pip install -e .
+```
+
+### Package vs Module Names
+- **PyPI Package Name:** `vulnerability-analyzer` (for pip install)
+- **Python Import Name:** `vulnerability_analyzer` (for import statements)
+
+```python
+# Install with pip
+pip install vulnerability-analyzer
+
+# Import in Python
+import vulnerability_analyzer
 ```
 
 ## Quick Start
@@ -36,10 +47,10 @@ pip install -e .
 ### Basic Vulnerability Assessment
 
 ```python
-import pysploit
+import vulnerability_analyzer
 
 # Initialize the analysis engine
-analyzer = pysploit.PySploitAnalyzer()
+analyzer = vulnerability_analyzer.VulnerabilityAnalyzer()
 
 # Define target services for assessment
 services = [
@@ -76,9 +87,9 @@ for vulnerability in results['vulnerabilities_found']:
 
 ### Core Modules
 
-#### `pysploit.VulnerabilityDatabase`
+#### `vulnerability_analyzer.VulnerabilityDatabase`
 ```python
-from pysploit import VulnerabilityDatabase
+from vulnerability_analyzer import VulnerabilityDatabase
 
 # Initialize database
 db = VulnerabilityDatabase()
@@ -93,9 +104,9 @@ results = db.search("CVE-2021-44228")
 router_vulns = db.search_by_category("router")
 ```
 
-#### `pysploit.PcapAnalyzer`
+#### `vulnerability_analyzer.PcapAnalyzer`
 ```python
-from pysploit import PcapAnalyzer
+from vulnerability_analyzer import PcapAnalyzer
 
 analyzer = PcapAnalyzer()
 
@@ -111,9 +122,9 @@ router_traffic = analyzer.filter_router_traffic(results)
 suspicious_patterns = analyzer.detect_suspicious_patterns(results)
 ```
 
-#### `pysploit.NmapAnalyzer`
+#### `vulnerability_analyzer.NmapAnalyzer`
 ```python
-from pysploit import NmapAnalyzer
+from vulnerability_analyzer import NmapAnalyzer
 
 analyzer = NmapAnalyzer()
 
@@ -127,9 +138,9 @@ services = analyzer.extract_services(scan_results)
 vulnerabilities = analyzer.identify_vulnerabilities(services)
 ```
 
-#### `pysploit.VulnerabilityMatcher`
+#### `vulnerability_analyzer.VulnerabilityMatcher`
 ```python
-from pysploit import VulnerabilityMatcher, VulnerabilityDatabase
+from vulnerability_analyzer import VulnerabilityMatcher, VulnerabilityDatabase
 
 db = VulnerabilityDatabase()
 matcher = VulnerabilityMatcher(db)
@@ -148,7 +159,7 @@ for match in pcap_matches:
 ## Library Structure
 
 ```
-pysploit/
+vulnerability_analyzer/
 ├── __init__.py              # Main library interface
 ├── core/                    # Core functionality
 │   ├── database.py          # Vulnerability database management
@@ -173,37 +184,37 @@ pysploit/
 
 ### Basic Vulnerability Analysis
 ```python
-import pysploit
+import vulnerability_analyzer
 
 # Initialize
-db = pysploit.VulnerabilityDatabase()
-analyzer = pysploit.PcapAnalyzer()
+db = vulnerability_analyzer.VulnerabilityDatabase()
+analyzer = vulnerability_analyzer.PcapAnalyzer()
 
 # Analyze network traffic
 traffic_data = analyzer.analyze("network.pcap")
 
 # Find vulnerabilities
-matcher = pysploit.VulnerabilityMatcher(db)
+matcher = vulnerability_analyzer.VulnerabilityMatcher(db)
 vulnerabilities = matcher.match_traffic(traffic_data)
 
 # Generate report
-report = pysploit.generate_report(vulnerabilities, format="json")
+report = vulnerability_analyzer.generate_report(vulnerabilities, format="json")
 ```
 
 ### Router Vulnerability Assessment
 ```python
-import pysploit
+import vulnerability_analyzer
 
 # Load router-specific vulnerability data
-db = pysploit.VulnerabilityDatabase()
+db = vulnerability_analyzer.VulnerabilityDatabase()
 router_cves = db.search_by_category("router")
 
 # Analyze router traffic
-analyzer = pysploit.PcapAnalyzer()
+analyzer = vulnerability_analyzer.PcapAnalyzer()
 router_traffic = analyzer.filter_router_traffic("capture.pcap")
 
 # Match against router vulnerabilities
-matcher = pysploit.VulnerabilityMatcher(db)
+matcher = vulnerability_analyzer.VulnerabilityMatcher(db)
 router_vulns = matcher.match_router_signatures(router_traffic)
 ```
 
@@ -211,9 +222,9 @@ router_vulns = matcher.match_router_signatures(router_traffic)
 ```python
 # Use with pandas for data analysis
 import pandas as pd
-import pysploit
+import vulnerability_analyzer
 
-db = pysploit.VulnerabilityDatabase()
+db = vulnerability_analyzer.VulnerabilityDatabase()
 cves_df = pd.DataFrame(db.load_cves())
 
 # Filter high-severity CVEs
@@ -233,6 +244,20 @@ latest_cves = nvd_updater.fetch_recent_cves(days=7)
 - **National Vulnerability Database (NVD)**: https://services.nvd.nist.gov/rest/json/cves/2.0
 - **ExploitDB**: https://gitlab.com/exploit-database/exploitdb
 - **RouterSploit Framework**: https://github.com/threat9/routersploit
+
+## Package Information
+
+### Naming Convention
+- **PyPI Package:** `vulnerability-analyzer` (used for installation)
+- **Python Module:** `pysploit` (used for imports)
+- **GitHub Repository:** `vulnerability-analyzer`
+
+### Why Two Names?
+The package was originally developed as "PySploit" but the name was already taken on PyPI. Rather than changing all the internal Python module names and breaking existing code, we chose to:
+- Keep the Python module name as `pysploit` (for backward compatibility)
+- Use `vulnerability-analyzer` as the PyPI package name (for distribution)
+
+This follows common Python packaging practices where the distribution name can differ from the import name.
 
 ## License
 
