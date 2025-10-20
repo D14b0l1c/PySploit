@@ -1,7 +1,7 @@
 include README.md
 include LICENSE
 include CHANGELOG.md
-recursive-include src/pysploit *.py
+recursive-include src/vulnerability_analyzer *.py
 recursive-include examples *.py
 recursive-exclude * __pycache__
 recursive-exclude * *.py[co]
