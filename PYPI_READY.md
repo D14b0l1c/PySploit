@@ -12,7 +12,8 @@ This project is packaged for distribution, but pushes to the repository **do not
 1. Ensure the changelog includes the upcoming version.
 2. Confirm `pyproject.toml` reflects the intended version number.
 3. Run the full test suite on a clean environment.
-4. Remove any stale build artifacts with `rm -rf build/ dist/ *.egg-info`.
+4. Verify the CLI entry point (`python -m vulnerability_analyzer.cli --help`) works in a fresh virtualenv.
+5. Remove any stale build artifacts with `rm -rf build/ dist/ *.egg-info`.
 
 ## Publishing Steps
 1. Build distributions: `python -m build`
