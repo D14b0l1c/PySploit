@@ -1,53 +1,21 @@
 # Vulnerability Analyzer - PyPI Ready Status
 
-## Package Status: PRODUCTION READY
+## Release status
 
-The vulnerability-analyzer package has been successfully organized, enhanced, and prepared for PyPI publication.
+The `vulnerability-analyzer` project is packaged and ready for publication, but pushes to this repository **do not** automatically deploy to PyPI. Publishing still requires a maintainer to run the release commands locally.
 
-### Package Information
-- **Name:** vulnerability-analyzer
-- **Version:** 1.2.0
+### Package information
+- **Name:** `vulnerability-analyzer`
+- **Current version:** `1.2.1`
 - **License:** MIT
-- **Python Support:** 3.8+
-- **PyPI Status:** LIVE AND PUBLISHED
-- **PyPI URL:** https://pypi.org/project/vulnerability-analyzer/1.2.0/
-- [+] Updated MANIFEST.in
-- [+] Fixed Python version requirements (3.8+ only)
+- **Supported Python versions:** 3.8+
 
-### Final Structure:
-```
-PySploit/
-├── .gitignore [+] Proper ignore rules
-├── CHANGELOG.md [+] Version history
-├── CONTRIBUTING.md [+] Contributor guidelines 
-├── LICENSE [+] MIT License
-├── MANIFEST.in [+] Package manifest
-├── pyproject.toml [+] Modern Python packaging
-├── README.md [+] Main documentation
-├── examples/ [+] Usage examples
-├── src/pysploit/ [+] Source code
-└── tests/ [+] Test suite
-```
+### Manual release checklist
+1. Build a fresh distribution: `rm -rf dist/ && python -m build`
+2. Optionally verify on TestPyPI: `python -m twine upload --repository testpypi dist/*`
+3. Publish to PyPI when ready: `python -m twine upload dist/*`
 
-### Verification Results:
-- [+] **PySploit imports successfully**
-- [+] **55,712 vulnerabilities loaded**
-- [+] **All core functionality working**
-- [+] **CLI module available**
-- [+] **No Unicode/emoji issues**
-- [+] **Modern packaging standards**
-
-### Dependencies:
-- **Runtime:** pandas>=1.3.0 (minimal, clean)
-- **Python:** 3.8+ (uses typing, modern features)
-
-## [*] READY TO PUBLISH
-
-### Next Steps:
-1. Build the package: `python -m build`
-2. Test on TestPyPI: `python -m twine upload --repository testpypi dist/*`
-3. Publish to PyPI: `python -m twine upload dist/*`
-
-**Status: PRODUCTION READY** [*]
-
-Your PySploit library is now clean, optimized, and ready for PyPI distribution!
+### Notes
+- Confirm that the version in `pyproject.toml` matches the intended release tag before uploading.
+- Ensure credentials for TestPyPI/PyPI are configured in `~/.pypirc` or provided via environment variables.
+- After uploading, create a corresponding Git tag and changelog entry to match the published version.

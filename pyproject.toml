@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "vulnerability-analyzer"
-version = "1.2.0"
+version = "1.2.1"
 description = "Advanced vulnerability analysis library with comprehensive security intelligence (Python module: vulnerability_analyzer)"
 readme = "README.md"
 requires-python = ">=3.8"
